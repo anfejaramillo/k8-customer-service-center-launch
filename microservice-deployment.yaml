@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: micro-systemdomain
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      #app: postgres
+      app: microservice
+  template:
+    metadata:
+      labels:
+        #app: postgres
+        app: microservice
+    spec:
+      containers:
+        - name: micro-systemdomain
+          image: "app-systemdomain:0.5"
+          ports:
+            - containerPort: 8080
+          env:
+            - name: DB_SERVER
+              value: "postgres.default.svc.cluster.local"
+            - name: DB_HOST
+              value: "jdbc:postgresql://$(DB_SERVER)/systemdomain"
+            - name: PORT
+              value: "8080"
